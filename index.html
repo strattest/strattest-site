@@ -4,111 +4,283 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>strattest</title>
+
+  <!-- Space Grotesk in light (300) and bold (700) for headings and the wordmark -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;700&display=swap" rel="stylesheet">
+
+  <!-- icons for the footer links -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
-  <meta name="description" content="Helping traders develop and test their trading ideas. Every rule written down, every test published.">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- share preview tags, wording to be updated when the copy is final -->
+  <meta name="description" content="Trading research: turning how traders read the market into exact rules and testing them on data.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="strattest">
-  <meta property="og:description" content="Helping traders develop and test their trading ideas.">
+  <meta property="og:description" content="Trading research: turning how traders read the market into exact rules and testing them on data.">
   <meta property="og:url" content="https://strattest.app">
   <meta property="og:image" content="https://strattest.app/images/share/preview.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.png" type="image/png">
-
-
 </head>
 <body>
 
-  <header>
+  <!-- ============ HEADER ============ -->
+  <header class="site-header">
     <a href="/" class="wordmark">strat-test</a>
+
+    <!-- full menu, shown on wider screens -->
+    <nav class="site-nav" id="site-nav">
+      <a href="#how">How I work</a>
+      <a href="#research">Research</a>
+      <a href="#work">Work with me</a>
+      <!-- <a href="about.html">About</a> -->
+    </nav>
+
+    <!-- menu button, shown on phones -->
+    <button class="menu-button" id="menu-button" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
   </header>
 
   <main>
 
-    <section class="hero">
-      <h1>Helping traders develop and test their trading ideas.</h1>
-      <p class="lead">Trading ideas are everywhere. They're in books and journals, on YouTube and all over social media. Scroll through a few charts and you can see some of them working, but that doesn't tell you how an idea really behaves over time.</p>
-      
-      <div class="strategy-box" id="strategy-box" role="button" tabindex="0" aria-label="Strategy illustrations. Press to pause or resume.">
-        <img id="strategy-img" src="images/home/strategies/ema_4.png" alt="Illustration: moving average crossover">
-        <span class="strategy-tag">illustration</span>
-        <span class="strategy-name" id="strategy-name"></span>
-        <span class="strategy-hint" id="strategy-hint">Tap to pause</span>
+    <!-- ============ 1. HERO ============ -->
+    <!-- job: say what I do in one breath; chart shows a trader's read turning into data -->
+    <section class="hero" id="hero">
+      <div class="hero-text">
+        <p class="kicker">Trading research</p>
+        <h1>
+          <span class="h1-light">From what you see on the chart</span>
+          <span class="h1-bold">to what the data says about it.</span>
+        </h1>
+        <p class="hero-sub">You know a good setup when you see one. But do you know how it behaves when you take it every time for a year, or only when certain conditions line up?</p>
+        <div class="hero-buttons">
+          <a class="button button-solid" href="#work">Work with me</a>
+          <a class="button button-outline" href="#how">See how I work</a>
+        </div>
       </div>
-      
-      <p>strattest takes an idea back to its starting point, the thinking behind it, and works through it until every rule and every interpretation is written down and nothing is left to chance. Then the idea is tested under different market conditions, and the results are presented as they are.</p>
+
+      <!-- the chart is drawn here by script.js -->
+      <div class="hero-chart" id="hero-chart" aria-hidden="true"></div>
     </section>
 
-    <section class="chart">
-      <img class="chart-img" src="images/home/equity-curves.gif" alt="Animated equity curves for EURUSD, gold and Bitcoin, plotted side by side from the same start date">
+    <!-- ============ 2. THE GAP ============ -->
+    <!-- gap section: a heading and three paragraphs answering the hero's question -->
+    <section class="section gap" id="gap">
+      <h2>Most traders can't answer that.</h2>
+      <div class="gap-text">
+        <p>Not because they trade badly. A setup can look obvious on the chart and still be a mystery in numbers: how often it shows up, how often it works, how deep the bad runs go, and whether it only works in certain conditions.</p>
+        <p>Some traders read the market well but have no fixed rules yet, so there's nothing to measure. Others follow a system they've never tested. Either way, the gap is the same. It's <strong>not knowing what you don't know</strong> about your own trading.</p>
+        <!-- <p class="gap-close">That's the part I work on.</p> -->
+      </div>
     </section>
 
-    <section class="process">
-      <h2>How it works</h2>
-      <ol>
-        <li>
-          <span class="step-num">01</span>
-          <h3>Your strategy</h3>
-          <p>Exactly how you trade it today.</p>
-        </li>
-        <li>
-          <span class="step-num">02</span>
-          <h3>Exact rules</h3>
-          <p>Your rules turned into exact, testable logic, with nothing left open to interpretation.</p>
-        </li>
-        <li>
-          <span class="step-num">03</span>
-          <h3>The test</h3>
-          <p>The same rules, run on years of historical data with no hindsight.</p>
-        </li>
-        <li>
-          <span class="step-num">04</span>
-          <h3>Stress test</h3>
-          <p>The same rules again, under different market conditions, to see where they are strong and where they break.</p>
-        </li>
-        <li>
-          <span class="step-num">05</span>
-          <h3>The results</h3>
-          <p>As they are, good or bad.</p>
-        </li>
-      </ol>    
+    <!-- how I work: two doors that split from the data step and meet at version 0, then one shared path -->
+    <section class="section how" id="how">
+      <h2>How I find out</h2>
+        <p class="how-intro">Ideas can come from anywhere: a chart, a journal, a book, a podcast,  a video, a hunch. So they come in through one of two doors.</p>
+
+      <div class="flow">
+
+        <!-- first step, shared by both doors -->
+        <div class="flow-node flow-root">
+          <span class="flow-num">01</span>
+          <b>Split the data</b>
+          <span class="flow-line">The full dataset for the research is divided before anything runs.</span>
+        </div>
+
+        <!-- curved string splitting into the two doors -->
+        <div class="flow-split" aria-hidden="true"></div>
+
+        <!-- the two doors side by side -->
+        <div class="flow-branches">
+
+          <!-- door A: a hypothesis goes through two extra steps -->
+          <div class="flow-door">
+            <div class="flow-node">
+              <span class="flow-door-label">Door A</span>
+              <b>A hypothesis</b>
+              <span class="flow-line">Something noticed in the charts.</span>
+            </div>
+            <div class="flow-link"></div>
+            <div class="flow-node">
+              <b>Measure on data</b>
+              <span class="flow-line">Checked against the study years first.</span>
+            </div>
+            <div class="flow-link"></div>
+            <div class="flow-node">
+              <b>Exact rules</b>
+              <span class="flow-line">Entries and exits, written from what the data showed.</span>
+            </div>
+          </div>
+
+          <!-- door B: a strategy goes straight down; the line stretches to meet door A -->
+          <div class="flow-door">
+            <div class="flow-node">
+              <span class="flow-door-label">Door B</span>
+              <b>A strategy</b>
+              <span class="flow-line">Rules that already exist.</span>
+            </div>
+            <div class="flow-link flow-fill"></div>
+          </div>
+
+        </div>
+
+        <!-- curved string joining the two doors -->
+        <div class="flow-join" aria-hidden="true"></div>
+
+        <!-- the shared path both doors follow -->
+        <div class="flow-node flow-meet">
+          <span class="flow-num">02</span>
+          <b>Version 0</b>
+          <span class="flow-line">The idea exactly as given, trades plotted.</span>
+        </div>
+        <div class="flow-link"></div>
+        <div class="flow-node">
+          <span class="flow-num">03</span>
+          <b>Study</b>
+          <span class="flow-line">What makes it better or worse, across markets and years.</span>
+        </div>
+        <div class="flow-link"></div>
+        <div class="flow-node">
+          <span class="flow-num">04</span>
+          <b>Test</b>
+          <span class="flow-line">Findings turned into rules.</span>
+        </div>
+        <div class="flow-link"></div>
+        <div class="flow-node">
+          <span class="flow-num">05</span>
+          <b>Held-back years</b>
+          <span class="flow-line">The final rules run once.</span>
+        </div>
+        <div class="flow-link"></div>
+        <div class="flow-node">
+          <span class="flow-num">06</span>
+          <b>Vault</b>
+          <span class="flow-line">The most recent years, opened once at the end.</span>
+        </div>
+        <div class="flow-link"></div>
+        <div class="flow-node">
+          <span class="flow-num">07</span>
+          <b>Live check</b>
+          <span class="flow-line">The bot takes the same trades the backtest says it should.</span>
+        </div>
+
+      </div>
+
+      <p class="how-close">I don't promise an edge. I promise you'll know how your idea behaves.</p>
+      <!-- <a class="how-more" href="methodology.html">See the full methodology →</a> -->
     </section>
 
-    <section class="tests">
-      <h2>Tested strategies</h2>
-      <p>Every test has its own repository with the notebook, the data and the results, so anyone can rerun it.</p>
 
-      <article class="test">
-        <img id="test-img" src="images/tests/first-4h-candle-reentry/trade3.png" alt="Equity curves for the first 4H candle re-entry test across EURUSD, gold and Bitcoin">
-        <div class="test-body">
+    <!-- tools: a grid of tools I use, logos where a free one exists and a short text mark where it doesn't -->
+    <section class="section tools" id="tools">
+      <h2>The tools</h2>
+      <ul class="tool-wall">
+        <li class="tool"><i class="devicon-python-plain"></i><span>Python</span></li>
+        <li class="tool"><b class="tool-mark">MQL</b><span>MQL5</span></li>
+        <li class="tool"><b class="tool-mark">PINE</b><span>Pine Script</span></li>
+        <li class="tool"><b class="tool-mark">SQL</b><span>SQL</span></li>
+        <li class="tool"><i class="devicon-html5-plain"></i><span>HTML</span></li>
+        <li class="tool"><i class="devicon-css3-plain"></i><span>CSS</span></li>
+        <li class="tool"><i class="devicon-javascript-plain"></i><span>JavaScript</span></li>
+        <li class="tool"><i class="devicon-pandas-plain"></i><span>pandas</span></li>
+        <li class="tool"><i class="devicon-numpy-plain"></i><span>NumPy</span></li>
+        <li class="tool"><b class="tool-mark">SCI</b><span>SciPy</span></li>
+        <li class="tool"><b class="tool-mark">TA</b><span>TA-Lib</span></li>
+        <li class="tool"><i class="devicon-matplotlib-plain"></i><span>Matplotlib</span></li>
+        <li class="tool"><i class="devicon-postgresql-plain"></i><span>PostgreSQL</span></li>
+        <li class="tool"><i class="devicon-sqlalchemy-plain"></i><span>SQLAlchemy</span></li>
+        <li class="tool"><i class="devicon-fastapi-plain"></i><span>FastAPI</span></li>
+        <li class="tool"><b class="tool-mark">TAB</b><span>Tableau</span></li>
+      </ul>
+  
+        <!-- the turn: the tools matter less than the question -->
+      <div class="tools-turn">
+        <p class="tools-turn-big">The tools matter less than the question.</p>
+        <p class="tools-turn-line">The real work is knowing exactly what you're trying to find out, then designing the test that finds it. The tools are just part of that process.</p>
+      </div>
+    </section>
+
+
+    <!-- process on real work: one study card with rotating trade charts and the key details -->
+    <section class="section proof" id="proof">
+      <h2>One idea, all the way through</h2>
+      <p class="proof-intro">A strategy found on YouTube, taken through every step and published as it goes.</p>
+
+      <article class="study-card">
+
+        <!-- trade chart, swapped every few seconds by script.js -->
+        <div class="study-chart" id="study-chart" role="img" aria-label="Example trades from version 0, plotted on 5-minute candles"></div>
+
+        <!-- name, short description, key details and link -->
+        <div class="study-body">
           <h3>first-4h-candle-reentry</h3>
-          <p class="test-desc">A YouTube scalping strategy, written as exact rules and tested across three markets.</p>
-          <dl class="test-stats">
-            <div><dt>markets</dt><dd>EURUSD, gold, Bitcoin</dd></div>
-            <div><dt>data</dt><dd>5+ years, 5-minute</dd></div>
-            <div><dt>trades</dt><dd>about 3,100 per market</dd></div>
-            <div><dt>per trade</dt><dd>-0.025R to +0.010R</dd></div>
-            <div><dt>drawdown</dt><dd>80R to 118R</dd></div>
+          <p class="study-desc">A YouTube scalping strategy, written as exact rules and tested across six markets.</p>
+          <dl class="study-stats">
+            <div><dt>markets</dt><dd>EURUSD, GBPUSD, USDJPY, AUDUSD, NZDUSD, gold</dd></div>
+            <div><dt>data</dt><dd>5-minute, 2016 to 2023</dd></div>
+            <div><dt>trades</dt><dd>about 24,000 in version 0</dd></div>
             <div><dt>costs</dt><dd>not included</dd></div>
           </dl>
-          <p class="test-result">Not tradeable as it is, but worth a closer look.</p>
-          <a class="test-button" href="https://github.com/strattest/first-4h-candle-reentry">View the repo</a>
+          <p class="study-status">Still in progress.</p>
+          <a class="button button-outline study-button" href="https://github.com/strattest/first-4h-candle-reentry" target="_blank" rel="noopener noreferrer">View the repo</a>
         </div>
+
       </article>
+    </section>
+
+
+    <!-- ============ 6. RESEARCH ============ -->
+    <!-- job: range and consistency; same format, plain verdicts -->
+    <!-- <section class="section research" id="research">
+      <h2>Placeholder: research</h2>
+      <ul class="research-list">
+        <li>Placeholder: research entry one</li>
+        <li>Placeholder: research entry two</li>
+        <li>Placeholder: research entry three</li>
+      </ul>
+    </section> -->
+
+     <!-- ============ 7. WORK WITH ME ============ -->
+    <!-- work section: heading, three cards (one per kind of client) and an email button -->
+    <section class="section work" id="work">
+      <h2>Work with me</h2>
+      <p class="work-intro">Three ways in, depending on where you are.</p>
+
+      <div class="work-tracks">
+        <article class="work-track">
+          <span class="work-label">Teams</span>
+          <h3>You already have a research process.</h3>
+          <p>I join as a programmer and researcher. I maintain, extend and improve your tools and tests, working inside your methodology rather than replacing it.</p>
+        </article>
+
+        <article class="work-track">
+          <span class="work-label">Traders with a system</span>
+          <h3>You trade fixed rules but have never tested them.</h3>
+          <p>I write your rules as code and run them across years of data. You see how the system behaves over time, and the conditions it does well or badly in.</p>
+        </article>
+
+        <article class="work-track">
+          <span class="work-label">Traders without a system yet</span>
+          <h3>You read levels, structure or trend, but have no exact entry rules.</h3>
+          <p>Together we turn what you see into ideas that can be tested, then test them. You'll know what holds up and what doesn't.</p>
+        </article>
+      </div>
+
+      <div class="work-close">
+        <p>Not sure which fits? Write to me and tell me what you're working on.</p>
+        <a class="button button-solid" href="mailto:hello@strattest.app">hello@strattest.app</a>
+      </div>
     </section>
 
   </main>
 
-  <footer>
-    <div class="footer-contact">
-      <p class="footer-heading">Want your own strategy tested?</p>
-      <p>Send an email to: <a href="mailto:hello@strattest.app">hello@strattest.app</a></p>
-    </div>
-
+  <!-- ============ 8. FOOTER ============ -->
+  <footer class="site-footer">
     <nav class="footer-links">
       <a href="https://github.com/strattest" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><i class="bi bi-github"></i></a>
       <a href="https://x.com/strattestapp" aria-label="X" target="_blank" rel="noopener noreferrer"><i class="bi bi-twitter-x"></i></a>
@@ -117,6 +289,7 @@
     </nav>
     <p class="disclaimer">Results describe the past. Nothing here promises a strategy will work.</p>
   </footer>
+
   <script src="script.js"></script>
 </body>
 </html>

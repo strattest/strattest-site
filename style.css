@@ -1,3 +1,10 @@
+/* free logo icons for the tools section */
+@import url("https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css");
+
+
+/* ============ BASE ============ */
+
+/* colours, fonts and sizes used across the whole site */
 :root {
   --bg: #0e1218;
   --bg-deep: #0a0d12;
@@ -6,10 +13,13 @@
   --text-faint: #6e7888;
   --accent: #5ab0f0;
   --line: #232c38;
-  --mono: ui-monospace, "Cascadia Code", "Courier New", monospace;
+  --display: "Space Grotesk", system-ui, sans-serif;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, "Cascadia Code", "Courier New", monospace;
+  --gutter: 20px;
 }
 
+/* remove default spacing and make widths include padding and borders */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -20,7 +30,7 @@ body {
   color: var(--text);
   font-family: var(--sans);
   font-size: 16px;
-  line-height: 1.65;
+  line-height: 1.6;
 }
 
 a {
@@ -28,251 +38,619 @@ a {
   text-decoration: none;
 }
 
-a:hover {
-  text-decoration: underline;
-}
+/* ============ HEADER ============ */
 
-header,
-main,
-
-footer {
-  max-width: 900px;
-  margin: 0 auto;
-  padding-left: 20px;
-  padding-right: 20px;
-}
-
-header {
+/* wordmark on the left, menu on the right */
+.site-header {
   display: flex;
   align-items: center;
-  padding-top: 18px;
-  padding-bottom: 18px;
+  justify-content: space-between;
+  padding: 16px var(--gutter);
   border-bottom: 1px solid var(--line);
 }
 
 .wordmark {
-  font-family: "Space Grotesk", var(--sans);
+  font-family: var(--display);
   font-size: 22px;
   font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--text);
 }
 
-.wordmark:hover {
-  text-decoration: none;
+/* the full menu is hidden on phones until the menu button opens it */
+.site-nav {
+  display: none;
 }
 
-/* Hero */
-
-.hero {
-  padding-top: 56px;
-  padding-bottom: 8px;
-  text-align: left;
-}
-
-h1 {
-  max-width: 836px;
-  margin: 0 auto;
-  font-size: 28px;
-  line-height: 1.25;
-  font-weight: 500;
-  text-wrap: balance;
-  text-align: center;
-}
-
-.hero p {
-  max-width: 760px;
-  margin: 20px auto 0;
-  color: var(--text-soft);
-  text-wrap: pretty;
-}
-
-.hero .lead {
-  font-size: 17px;
-  color: var(--text);
-}
-
-/* Animated chart */
-
-.chart {
-  padding-top: 56px;
-}
-
-.chart-img {
-  display: block;
-  width: 100%;
-  max-width: 700px;
-  height: auto;
-  margin: 0 auto;
-}
-
-/* Section headings, shared by How it works and Tested strategies */
-
-.process h2,
-.tests h2 {
-  font-family: var(--mono);
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--accent);
-}
-
-/* How it works */
-
-.process {
-  padding-top: 56px;
-  text-align: center;
-}
-
-.process ol {
-  list-style: none;
-  padding: 0;
-  margin-top: 24px;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 24px;
-  text-align: left;
-}
-
-.step-num {
-  font-family: var(--mono);
-  font-size: 13px;
-  color: var(--accent);
-}
-
-.process h3 {
-  margin-top: 4px;
-  font-size: 16px;
-  font-weight: 500;
-}
-
-.process li p {
-  margin-top: 4px;
+.site-nav a {
   font-size: 14px;
   color: var(--text-soft);
 }
 
-/* Tested strategies */
+.site-nav a:hover {
+  color: var(--text);
+}
 
-.tests {
-  padding-top: 48px;
+/* three-line menu button for phones */
+.menu-button {
+  background: none;
+  border: none;
+  padding: 6px 0;
+  cursor: pointer;
+}
+
+.menu-button span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  margin: 4px 0;
+  background: var(--text);
+}
+
+/* ============ BUTTONS ============ */
+
+.button {
+  display: inline-block;
+  padding: 13px 22px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
   text-align: center;
 }
 
-.tests > p {
-  margin-top: 8px;
-  color: var(--text-soft);
+.button-solid {
+  background: var(--accent);
+  color: #06121e;
 }
 
-.test {
-  display: grid;
-  grid-template-columns: 1fr;
-  margin-top: 24px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  overflow: hidden;
-  text-align: left;
-  background: var(--bg-deep);
-  transition: border-color 0.2s;
+.button-outline {
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: var(--text);
 }
 
-.test:hover {
+.button-outline:hover {
   border-color: var(--accent);
 }
 
-.test img {
-  display: block;
-  width: 100%;
-  height: auto;
+/* ============ 1. HERO ============ */
+
+/* phones: text first, chart underneath */
+.hero {
+  position: relative;
+  overflow: hidden;
 }
 
-.test-body {
+.hero-text {
+  position: relative;
+  z-index: 2;
+  padding: 56px var(--gutter) 32px;
+}
+
+/* small label above the headline with a short line under it */
+.kicker {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.kicker::after {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 2px;
+  margin-top: 10px;
+  background: var(--accent);
+}
+
+/* headline in two weights: light first half, bold second half */
+.hero h1 {
+  margin-top: 22px;
+  font-family: var(--display);
+  font-size: 40px;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.h1-light,
+.h1-bold {
+  display: block;
+}
+
+.h1-light {
+  font-weight: 300;
+  color: var(--text-soft);
+}
+
+.h1-bold {
+  font-weight: 700;
+}
+
+.hero-sub {
+  margin-top: 20px;
+  max-width: 460px;
+  color: var(--text-soft);
+}
+
+/* buttons stack full width on phones */
+.hero-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+/* chart under the text on phones, edge to edge, keeping the image's shape */
+.hero-chart {
+  aspect-ratio: 800 / 520;
+  margin-bottom: 32px;
+  background: url("images/hero/hero-chart-phone.svg") center / cover no-repeat;
+}
+
+/* ============ SECTIONS 2 TO 7 (shared placeholder layout) ============ */
+
+/* every section gets the same side spacing and a line on top for now;
+   each one gets its own look when we work on it */
+.section {
+  padding: 56px var(--gutter);
+  border-top: 1px solid var(--line);
+}
+
+.section h2 {
+  font-family: var(--display);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+  line-height: 1.15;
+}
+
+.section p,
+.section li {
+  color: var(--text-soft);
+}
+
+/* ============ 2. THE GAP ============ */
+
+/* no line above, so it reads as the next beat of the hero */
+.gap {
+  border-top: none;
+  padding-top: 72px;
+  padding-bottom: 48px;
+}
+
+/* heading and text kept to a comfortable reading width */
+.gap h2 {
+  max-width: 640px;
+  font-size: 32px;
+  line-height: 1.15;
+}
+
+.gap-text {
+  max-width: 640px;
+}
+
+.gap-text p {
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+/* space between paragraphs */
+.gap-text p + p {
+  margin-top: 18px;
+}
+
+/* the key phrase stands out in full white */
+.gap-text strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* last line leads into the next section */
+.gap-text .gap-close {
+  margin-top: 28px;
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* ============ 3. HOW I WORK ============ */
+
+/* no line or top padding, so it follows straight on from the gap */
+.how {
+  border-top: none;
+  padding-top: 0;
+}
+
+.how-intro {
+  font-size: 17px;
+}
+
+/* the whole flow sits in a centred column */
+.flow {
+  max-width: 640px;
+  margin: 40px auto 0;
+}
+
+/* every box in the flow */
+.flow-node {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 14px 16px;
+  background: var(--bg-deep);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  text-align: center;
+}
+
+/* step number above the title */
+.flow-num,
+.flow-door-label {
+  display: block;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.flow-door-label {
+  color: var(--text-faint);
+}
+
+/* box title */
+.flow-node b {
+  display: block;
+  font-family: var(--display);
+  font-size: 17px;
+  color: var(--text);
+}
+
+/* one line under the title */
+.flow-node .flow-line {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text-soft);
+}
+
+/* the box where both doors meet gets an accent border */
+.flow-meet {
+  border-color: var(--accent);
+}
+
+/* straight string between two boxes */
+.flow-link {
+  width: 2px;
+  height: 28px;
+  margin: 0 auto;
+  background: var(--accent);
+  opacity: 0.5;
+}
+
+/* door B's string stretches down to the level of door A's last box */
+.flow-fill {
+  flex: 1;
+  min-height: 28px;
+}
+
+/* curved string where the doors split: a short stem, then an arch down to each door */
+.flow-split {
+  position: relative;
+  width: 50%;
+  height: 32px;
+  margin: 24px auto 0;
+  border: 2px solid rgba(90, 176, 240, 0.5);
+  border-bottom: none;
+  border-radius: 24px 24px 0 0;
+}
+
+.flow-split::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -26px;
+  width: 2px;
+  height: 24px;
+  margin-left: -1px;
+  background: rgba(90, 176, 240, 0.5);
+}
+
+/* curved string where the doors join: an arch up from each door, then a short stem */
+.flow-join {
+  position: relative;
+  width: 50%;
+  height: 32px;
+  margin: 0 auto 24px;
+  border: 2px solid rgba(90, 176, 240, 0.5);
+  border-top: none;
+  border-radius: 0 0 24px 24px;
+}
+
+.flow-join::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -26px;
+  width: 2px;
+  height: 24px;
+  margin-left: -1px;
+  background: rgba(90, 176, 240, 0.5);
+}
+
+/* the two doors side by side, each column centred on a quarter of the width */
+.flow-branches {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.flow-door {
+  display: flex;
+  flex-direction: column;
+  padding: 0 6px;
+}
+
+/* door boxes are a little tighter on phones */
+.flow-door .flow-node {
+  width: 100%;
+  padding: 12px 10px;
+}
+
+/* closing promise and link to the full methodology */
+.how .how-close {
+  margin-top: 40px;
+  text-align: center;
+  font-family: var(--display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.how-more {
+  display: block;
+  margin-top: 12px;
+  text-align: center;
+  font-size: 15px;
+}
+
+/* ============ 4. TOOLS ============ */
+
+/* grid of equal tiles: 4 across on phones */
+.tool-wall {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 28px;
+  padding: 0;
+  list-style: none;
+}
+
+/* one tile: logo or text mark on top, name underneath */
+.tool {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px 6px;
+  background: var(--bg-deep);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  transition: border-color 0.2s;
+}
+
+/* logos are grey until hovered */
+.tool i {
+  font-size: 30px;
+  color: var(--text-faint);
+  transition: color 0.2s;
+}
+
+/* short text mark for tools without a free logo, sized to match the logos */
+.tool-mark {
+  font-family: var(--mono);
+  font-size: 15px;
+  line-height: 30px;
+  letter-spacing: 0.04em;
+  color: var(--text-faint);
+  transition: color 0.2s;
+}
+
+/* tool name under the logo */
+.tools .tool span {
+  font-size: 12px;
+  color: var(--text-soft);
+  text-align: center;
+}
+
+/* hover: logo or text mark and the border turn blue */
+.tool:hover {
+  border-color: var(--accent);
+}
+
+.tool:hover i,
+.tool:hover .tool-mark {
+  color: var(--accent);
+}
+
+/* the turn line under the tool wall */
+.tools-turn {
+  max-width: 640px;
+  margin-top: 48px;
+}
+
+/* big line in the headline font */
+.tools .tools-turn-big {
+  font-family: var(--display);
+  font-size: 20px;
+  font-weight: 300;
+  line-height: 1.15;
+  color: var(--text);
+}
+
+/* quieter line under it */
+.tools .tools-turn-line {
+  margin-top: 12px;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+/* ============ 5. THE PROCESS ON REAL WORK ============ */
+
+.proof-intro {
+  font-size: 17px;
+}
+
+/* one card: chart on top, details underneath on phones */
+.study-card {
+  display: grid;
+  margin-top: 32px;
+  background: var(--bg-deep);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+
+.study-card:hover {
+  border-color: var(--accent);
+}
+
+/* the trade chart, kept at the image's own shape */
+.study-chart {
+  aspect-ratio: 870 / 513;
+  background: var(--bg-deep) url("images/tests/first-4h-candle-reentry/trade3.png") center / contain no-repeat;
+}
+
+.study-body {
   padding: 20px;
 }
 
-.test h3 {
+/* strategy name in monospace, like a repo name */
+.study-body h3 {
   font-family: var(--mono);
   font-size: 16px;
   font-weight: 500;
 }
 
-.test-desc {
+.proof .study-desc {
   margin-top: 8px;
   font-size: 15px;
-  color: var(--text-soft);
 }
 
-.test-stats {
+/* label and value pairs in two columns */
+.study-stats {
   margin-top: 16px;
   font-family: var(--mono);
   font-size: 13px;
   line-height: 1.9;
 }
 
-.test-stats div {
+.study-stats div {
   display: grid;
   grid-template-columns: 84px 1fr;
 }
 
-.test-stats dt {
+.study-stats dt {
   color: var(--text-faint);
 }
 
-.test-stats dd {
+.study-stats dd {
   margin: 0;
+  color: var(--text);
 }
 
-.test-result {
+/* where the study stands, in blue */
+.proof .study-status {
   margin-top: 16px;
   font-size: 14px;
   color: var(--accent);
 }
 
-.test .test-button {
-  display: block;
-  width: fit-content;
-  margin: 20px auto 0;
+.study-button {
+  margin-top: 20px;
   padding: 10px 20px;
-  border: 1px solid var(--accent);
-  border-radius: 6px;
   font-size: 14px;
 }
 
-.test .test-button:hover {
-  background: rgba(90, 176, 240, 0.1);
-  text-decoration: none;
+
+/* ============ 6. RESEARCH ============ */
+/* decided when we get there */
+
+/* ============ 7. WORK WITH ME ============ */
+
+.work-intro {
+  margin-bottom: 32px;
 }
 
-/* Footer */
-
-footer {
-  margin-top: 80px;
-  padding-top: 40px;
-  padding-bottom: 40px;
-  border-top: 1px solid var(--line);
-  text-align: center;
+/* the three cards stack on phones */
+.work-tracks {
+  display: grid;
+  gap: 16px;
 }
 
-.footer-heading {
-  font-size: 16px;
+.work-track {
+  padding: 24px;
+  background: var(--bg-deep);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  transition: border-color 0.2s;
+}
+
+.work-track:hover {
+  border-color: var(--accent);
+}
+
+/* small mono label naming who the card is for */
+.work-label {
+  display: block;
+  margin-bottom: 12px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.work-track h3 {
+  font-family: var(--display);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+  margin-bottom: 12px;
   color: var(--text);
 }
 
-.footer-contact p + p {
-  margin-top: 4px;
-  font-size: 14px;
-  color: var(--text-soft);
+.work-track p {
+  font-size: 15px;
 }
 
-.footer-contact a {
-  font-family: var(--mono);
-  font-size: 14px;
+/* closing line and email button */
+.work-close {
+  margin-top: 40px;
+}
+
+.work-close p {
+  margin-bottom: 16px;
+}
+
+
+
+/* ============ 8. FOOTER ============ */
+
+.site-footer {
+  padding: 40px var(--gutter);
+  border-top: 1px solid var(--line);
+  text-align: center;
 }
 
 .footer-links {
   display: flex;
   justify-content: center;
   gap: 24px;
-  margin-top: 28px;
   font-size: 20px;
 }
 
@@ -282,131 +660,141 @@ footer {
 
 .footer-links a:hover {
   color: var(--accent);
-  text-decoration: none;
 }
 
 .disclaimer {
-  margin-top: 28px;
+  margin-top: 24px;
   font-size: 12px;
   color: var(--text-faint);
 }
 
+/* ============ PHONE MENU OPEN ============ */
 
-/* Strategy box */
-
-.strategy-box {
+/* when script.js adds "open" to the header, the menu drops down under it */
+.site-header {
   position: relative;
-  max-width: 700px;
-  margin: 32px auto;
-  aspect-ratio: 4 / 3;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  overflow: hidden;
-  background: var(--bg-deep);
-  cursor: pointer;
 }
 
-.strategy-box img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.strategy-tag,
-.strategy-hint,
-.strategy-name {
+.site-header.open .site-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
   position: absolute;
-  font-family: var(--mono);
-  font-size: 11px;
-  color: var(--text-faint);
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  padding: 20px var(--gutter);
+  background: var(--bg-deep);
+  border-bottom: 1px solid var(--line);
 }
 
-.strategy-tag {
-  top: 10px;
-  left: 12px;
-}
-
-.strategy-hint {
-  bottom: 10px;
-  right: 12px;
-}
-
-.strategy-name {
-  display: none;
-  bottom: 10px;
-  left: 12px;
-  font-size: 13px;
-  color: var(--accent);
-}
-
-.strategy-box.paused .strategy-name {
-  display: block;
-}
-
-.strategy-box:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-
-/* Wider screens. These must stay at the bottom of the file. */
-
-@media (min-width: 640px) {
-  .process ol {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
-@media (min-width: 720px) {
-  .test {
-    grid-template-columns: 1.1fr 1fr;
-  }
-
-  .test img {
-    height: 100%;
-    object-fit: contain;
-  }
-}
+/* ============ WIDER SCREENS (keep at the bottom of the file) ============ */
 
 @media (min-width: 900px) {
-  header,
-  main,
-  footer {
-    padding-left: 32px;
-    padding-right: 32px;
+  :root {
+    --gutter: 48px;
   }
 
+  /* header: full menu instead of the button */
+  .site-nav {
+    display: flex;
+    gap: 28px;
+  }
+
+  .menu-button {
+    display: none;
+  }
+
+  /* hero: chart fills the hero, text sits on the left over a dark fade */
   .hero {
-    padding-top: 80px;
+    min-height: calc(100vh - 66px);
+    display: flex;
+    align-items: center;
   }
 
-  h1 {
+  .hero-text {
+    max-width: 620px;
+    padding: 0 var(--gutter);
+  }
+
+  .hero h1 {
+    font-size: 64px;
+  }
+
+  .hero-sub {
+    font-size: 17px;
+  }
+
+  /* buttons side by side */
+  .hero-buttons {
+    flex-direction: row;
+  }
+
+  /* chart covers the whole hero, behind the text, using the wide image */
+  .hero-chart {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+    margin: 0;
+    z-index: 0;
+    background-image: url("images/hero/hero-chart-wide.svg");
+    background-position: right center;
+  }
+
+    /* gap: more space and a bigger heading on wide screens */
+  .gap {
+    padding-top: 120px;
+    padding-bottom: 120px;
+  }
+
+  .gap h2 {
+    font-size: 44px;
+  }
+
+    /* how I work: roomier boxes and taller curves on wide screens */
+  .flow-door .flow-node {
+    padding: 16px;
+  }
+
+  .flow-node b {
+    font-size: 18px;
+  }
+
+  .flow-split,
+  .flow-join {
+    height: 44px;
+  }
+
+    /* tools: 8 tiles across on wide screens */
+  .tool-wall {
+    grid-template-columns: repeat(8, 1fr);
+  }
+
+  /* tools: bigger turn line on wide screens */
+  .tools .tools-turn-big {
     font-size: 40px;
   }
 
-  .hero .lead {
-    font-size: 19px;
-  }
-}
-@media (max-width: 639px) {
-  .hero {
-    text-align: left;
+  /* study card: chart on the left, details on the right */
+  .study-card {
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
   }
 
-  h1 {
-    font-size: 26px;
+
+    /* work: three cards side by side */
+  .work-tracks {
+    grid-template-columns: repeat(3, 1fr);
   }
 
-  .hero p {
-    max-width: none;
-    margin: 16px 0 0;
-    font-size: 16px;
-    line-height: 1.7;
-    text-wrap: wrap;
-  }
 
-  .hero .lead {
-    font-size: 16px;
+  /* dark fade on the left so the text stays readable over the chart */
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(90deg, var(--bg) 0%, rgba(14, 18, 24, 0.93) 34%, rgba(14, 18, 24, 0.4) 60%, rgba(14, 18, 24, 0) 80%);
   }
 }
